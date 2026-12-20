@@ -1,0 +1,13 @@
+# Apache/XAMPP: lindungi konfigurasi, arsip dan file nonpublik.
+Options -Indexes
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteRule "(^|/)(\.git|database)(/|$)" - [F,L,NC]
+</IfModule>
+<FilesMatch "(?i)^(?:\.env(?:\..*)?|\.git.*|koneksi\.php|buat_admin\.php|get_oauth_token\.php|database\.local\.php(?:\.example)?|smtp_config\.php(?:\.example)?|ipaymu_config\.php(?:\.example)?|payment_destinations\.php(?:\.example)?|lokasi_config\.php(?:\.example)?|.*\.(?:sql|zip|bak|log|example))$">
+    Require all denied
+</FilesMatch>
+
+# GameRent V10 — XAMPP dengan direktori /gamerent
+ErrorDocument 403 /gamerent/halaman_error.php?kode=403
+ErrorDocument 404 /gamerent/halaman_error.php?kode=404

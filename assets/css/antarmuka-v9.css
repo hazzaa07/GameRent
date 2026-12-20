@@ -1,0 +1,85 @@
+@media screen {
+body:is(.gr-admin,.gr-customer-shell){
+ --mint:#62ecaa;--line:#29473b;--panel:#12251e;
+ color-scheme:dark;background:radial-gradient(ellipse at top right,#15382b 0,transparent 52%),#0a1410!important;
+ background-attachment:fixed!important;font-family:Inter,"Segoe UI",Arial,sans-serif!important;
+}
+body:is(.gr-admin,.gr-customer-shell) :is(#gr-admin-sidebar,#gr-fixed-sidebar){
+ background:#0e1c17!important;border-color:var(--line)!important;scrollbar-width:thin;scrollbar-color:#39594a transparent
+}
+body:is(.gr-admin,.gr-customer-shell) :is(#gr-admin-sidebar,#gr-fixed-sidebar) nav a{
+ font:500 14px/1.35 "Segoe UI",Arial,sans-serif!important;min-height:44px;box-sizing:border-box;border-radius:10px!important
+}
+body:is(.gr-admin,.gr-customer-shell) :is(#gr-admin-sidebar,#gr-fixed-sidebar) nav a.active{
+ background:#193d2e!important;color:var(--mint)!important;box-shadow:inset 3px 0 var(--mint);border-left:0!important
+}
+body:is(.gr-admin,.gr-customer-shell) main :is(button,.btn,.btn-sewa,input,select,textarea){font-family:inherit!important;border-radius:10px!important}
+body:is(.gr-admin,.gr-customer-shell) main :is(button,.btn,.btn-sewa):not(.btn-close){min-height:42px;font-weight:650;line-height:1.35;white-space:normal;overflow-wrap:anywhere}
+body:is(.gr-admin,.gr-customer-shell) main :is(.btn,.btn-sewa){display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box}
+body:is(.gr-admin,.gr-customer-shell) :is(a,button,input,select,textarea,summary):focus-visible{outline:3px solid #95f4c5!important;outline-offset:3px}
+body:is(.gr-admin,.gr-customer-shell) main :is(.card,.stat-card,.product-card,.table-container){border-radius:18px!important;border:1px solid var(--line)!important;box-shadow:0 8px 24px #020a061c!important}
+body.gr-customer-shell .gr-product-item .product-body .btn-sewa{display:flex!important;width:100%!important;font-size:14px!important;text-align:center;padding:11px!important}
+body.gr-customer-shell .gr-product-item .product-body .btn-sewa:not(:last-of-type){background:#142d23!important;color:#a5ebc7!important;border:1px solid #365849!important;box-shadow:none!important}
+body.gr-customer-shell .gr-product-item .product-body .btn-sewa:last-of-type,body.gr-customer-shell .card.product>a.btn{background:var(--mint)!important;color:#072116!important;border:1px solid transparent!important}
+body.gr-customer-shell .gr-product-item .product-body .btn-sewa:hover{filter:brightness(1.16)}
+body.gr-admin .gr-stats{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin:20px 0!important}
+body.gr-admin .gr-stats>div{min-width:0;width:auto!important;padding:0!important;margin:0!important;max-width:none}
+body.gr-admin .gr-stats>div:last-child{grid-column:1/-1}
+body.gr-admin .gr-stats .stat-card{position:relative;display:flex;flex-direction:column;align-items:start;gap:10px;padding:20px!important;background:var(--panel)!important;box-sizing:border-box;height:100%;text-align:left}
+body.gr-admin .gr-stats .stat-icon{position:static!important;display:grid;place-items:center;background:#1e4031!important;color:var(--mint)!important;width:38px;height:38px;border-radius:11px;opacity:1;margin:0}
+.gr-stats svg{width:22px;height:22px;stroke:currentColor;stroke-width:1.7;fill:none;stroke-linejoin:round;stroke-linecap:round}
+body.gr-admin .gr-stats .label{font-size:14px!important;color:#b9d1c5!important;margin:0}
+body.gr-admin .gr-stats h3{margin:auto 0 0;color:#f0fcf5!important;font-size:26px!important;overflow-wrap:anywhere}
+body.gr-admin .gr-stats>div:last-child .stat-card{background:linear-gradient(105deg,#153125,#194431)!important;padding-left:80px!important;gap:4px}
+body.gr-admin .gr-stats>div:last-child .stat-icon{position:absolute!important;left:22px;top:calc(50% - 19px)}
+body.gr-admin .gr-stats>div:last-child h3{color:var(--mint)!important}
+body.gr-admin main :is(.table-responsive,.table-container){max-width:100%;overflow-x:auto;box-sizing:border-box}
+body.gr-admin main .table-container h5{font-size:18px;margin:0 0 16px}
+body.gr-admin main .welcome{padding:clamp(18px,3vw,34px)!important;border-radius:18px!important}
+body.gr-admin .welcome h3{margin:0 0 8px;font-size:clamp(21px,2.2vw,32px);letter-spacing:-.03em}
+body.gr-admin .welcome p{margin:0}
+body:is(.gr-admin,.gr-customer-shell) main :is(h1,h2,h3,h4,p){overflow-wrap:anywhere}
+@media(max-width:1140px){body.gr-admin .gr-stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}}
+@media(max-width:760px){
+ body:is(.gr-admin,.gr-customer-shell) main .topbar{display:flex!important;flex-wrap:wrap;align-items:start;gap:8px}
+ body:is(.gr-admin,.gr-customer-shell) main :is(input,select,textarea){font-size:16px!important;min-width:0;max-width:100%;box-sizing:border-box}
+ body.gr-admin .gr-stats .stat-card{padding:14px!important}
+ body.gr-admin .gr-stats .label{font-size:13px!important}
+ body.gr-admin .gr-stats h3{font-size:22px!important}
+ body.gr-admin .gr-stats>div:last-child .stat-card{padding-left:65px!important}
+ body.gr-admin .gr-stats>div:last-child .stat-icon{left:14px}
+}
+}
+#gr-confirm{background:#12271f;color:#f5fff9;width:min(400px,90vw);box-sizing:border-box;padding:26px;border:1px solid #375a49;border-radius:20px;box-shadow:0 25px 85px #0008;text-align:left}
+#gr-confirm::backdrop{background:#030c09bc;backdrop-filter:blur(4px)}
+#gr-confirm form{display:block;margin:0;padding:0;background:none;border:0}
+#gr-confirm span{color:#66eaa9;font-weight:750}
+#gr-confirm h2{font-size:22px;margin:15px 0 8px;color:white}
+#gr-confirm p{font-size:15px;line-height:1.6;margin:0;color:#c1d5ca}
+#gr-confirm footer{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+#gr-confirm button{flex:1 0 auto;border-radius:10px;padding:12px 16px;font:600 14px/1.4 "Segoe UI",sans-serif;cursor:pointer;color:#effdf6;background:#213e32;border:1px solid #456351;margin:0;width:auto}
+#gr-confirm button[value=yes]{background:#62ecaa;color:#09281a;border-color:transparent}
+#gr-progress:not(:empty){position:fixed;inset:auto 50% 24px auto;transform:translateX(50%);display:flex;align-items:center;gap:12px;z-index:100000;width:max-content;max-width:80vw;padding:14px 20px;background:#19392c;color:#fff;border:1px solid #518266;border-radius:14px;box-shadow:0 6px 40px #0006}
+#gr-progress:not(:empty)::before{content:"";flex:none;width:16px;height:16px;border-radius:50%;border:2px solid #49725d;border-top-color:#63efac;animation:gr-spin .7s linear infinite}
+@keyframes gr-spin{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){#gr-progress::before{animation:none!important}}
+@media print{#gr-progress,#gr-confirm{display:none!important}}
+@media screen{
+body.gr-admin main.main-content .table-responsive>table{min-width:710px;width:100%;border-collapse:collapse}
+body.gr-admin main .table-responsive :is(td,th){padding:14px 12px;text-align:left}
+body.gr-admin .layout :is(.people,.panel){min-width:0;overflow-wrap:anywhere}
+body.gr-customer-shell main .gr-banner .gr-filter label{color:#c4dfd2!important;font-size:13px!important}
+body.gr-customer-shell main .gr-banner .gr-filter{margin-top:18px}
+body.gr-customer-shell main .section-heading :is(h4,h5){font-size:19px!important;margin:0}
+body.gr-customer-shell main .hero a.btn{background:#62ecaa!important;color:#0b2116!important}
+}
+@media screen and (max-width:600px){
+body.gr-customer-shell main .hero:has(.gaming-art) .gaming-art{display:none!important}
+body.gr-customer-shell main .hero:has(.gaming-art){min-height:auto!important;display:block!important}
+body.gr-customer-shell main .hero .eyebrow{font-size:10px!important;letter-spacing:.1em!important}
+body.gr-customer-shell main .grid:has(>.stat){display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:8px!important}
+body.gr-customer-shell main .grid .card.stat{display:flex;flex-direction:column;justify-content:space-between;padding:14px 10px!important;min-height:0!important;overflow-wrap:anywhere}
+body.gr-customer-shell main .grid .card.stat::after{display:none!important}
+body.gr-customer-shell main .grid .card.stat small{font-size:12px!important;line-height:1.5}
+body.gr-customer-shell main .grid .card.stat strong{font-size:24px!important}
+}

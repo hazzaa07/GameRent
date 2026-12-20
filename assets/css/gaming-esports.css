@@ -1,0 +1,18 @@
+@media screen {
+body.gr-customer-shell{background-color:#0b1210!important;background-image:linear-gradient(#50efa006 1px,transparent 1px),linear-gradient(90deg,#50efa006 1px,transparent 1px),radial-gradient(ellipse at 90% 0%,#1b3829,transparent 60%)!important;background-size:32px 32px,32px 32px,100% 100%!important;background-attachment:fixed!important}
+body.gr-customer-shell #gr-fixed-sidebar{background:linear-gradient(160deg,#142820,#0b1511 70%)!important;border-right:1px solid #29483a!important}
+body.gr-customer-shell #gr-fixed-sidebar nav a.active{box-shadow:inset 3px 0 #50efa0,0 0 18px #50efa012!important;background:#203c2e!important}
+body.gr-customer-shell :is(.hero,.gr-banner,.gr-hero,.welcome){position:relative;isolation:isolate;overflow:hidden;background:radial-gradient(ellipse at 85% 60%,#27794d88,transparent 55%),linear-gradient(115deg,#10231d,#174b34)!important;border-color:#397d58!important;padding:clamp(22px,3vw,42px)!important}
+body.gr-customer-shell :is(.hero,.gr-banner,.gr-hero,.welcome)::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:repeating-linear-gradient(125deg,transparent 0 24px,#65efa410 25px 26px,transparent 27px 48px);mask-image:linear-gradient(90deg,transparent 20%,black)}
+body.gr-customer-shell :is(.hero,.gr-banner,.gr-hero,.welcome)::after{content:"";position:absolute;right:12px;bottom:12px;width:22px;height:22px;border-right:2px solid #50efa0;border-bottom:2px solid #50efa0;pointer-events:none}
+body.gr-customer-shell .hero h2{font-size:clamp(28px,4vw,54px)!important;line-height:1.05;letter-spacing:-.045em;font-weight:850;margin:12px 0 18px}
+body.gr-customer-shell .hero h2 em{color:#50efa0;font-style:normal}body.gr-customer-shell .hero .eyebrow{font-size:11px;letter-spacing:.22em;color:#50efa0;font-weight:800}
+body.gr-customer-shell :is(.card,.product-card,.stat-card,.rental,.gr-card,.gr-stats>div){background:linear-gradient(145deg,#182c23,#14241e)!important;border-color:#29483a!important;box-shadow:0 10px 28px #0003!important}
+body.gr-customer-shell :is(.stat,.stat-card){position:relative;overflow:hidden}body.gr-customer-shell :is(.stat,.stat-card)::after{content:"//";position:absolute;right:16px;top:12px;color:#50efa055;font-size:24px;font-weight:900;letter-spacing:-4px;pointer-events:none}body.gr-customer-shell .stat strong{font-size:32px;color:#eaf5ef}
+body.gr-customer-shell :is(.product-card,.card.product){transition:box-shadow .2s,border-color .2s!important}body.gr-customer-shell :is(.product-card,.card.product):hover{border-color:#50efa0!important;box-shadow:0 0 25px #50efa01c!important}
+body.gr-customer-shell :is(.btn:not(.btn-danger):not(.btn-outline-success):not(.btn-outline-danger),.btn-sewa,.gr-btn:not(.gr-outline)){background:#50efa0!important;color:#092017!important;border-color:#50efa0!important;box-shadow:0 4px 14px #50efa015}
+body.gr-customer-shell :is(.price,.harga,.total){color:#50efa0!important}body.gr-customer-shell .hero .gaming-art{width:min(38%,330px);min-width:160px;height:auto;filter:drop-shadow(0 0 18px #50efa044);flex-shrink:0}body.gr-customer-shell .hero .gaming-art svg{width:100%;height:auto;display:block}
+body.gr-customer-shell .grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr))}body.gr-customer-shell .product-image img,body.gr-customer-shell .card.product>img{object-fit:contain!important;object-position:center!important}
+@media(max-width:650px){body.gr-customer-shell .hero .gaming-art{width:100%;max-width:220px;min-width:0}body.gr-customer-shell .hero h2{font-size:28px!important}}
+@media(prefers-reduced-motion:reduce){body.gr-customer-shell *{transition:none!important}}
+}

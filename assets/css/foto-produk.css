@@ -1,0 +1,77 @@
+/* Grid yang sama untuk katalog dan wishlist, termasuk saat Bootstrap tidak dimuat. */
+body.gr-customer-shell .gr-foto-grid {
+    display: grid;
+    grid-template-columns: repeat(3,minmax(0,1fr));
+    gap: clamp(16px,1.35vw,26px);
+    margin: 18px 0 30px;
+}
+body.gr-customer-shell .gr-foto-grid > * { min-width:0; box-sizing:border-box; }
+body.gr-customer-shell .gr-foto-grid > .col-12 { width:auto; grid-column:1/-1; }
+body.gr-customer-shell .gr-foto-grid .product-card,
+body.gr-customer-shell .gr-foto-grid .card.product {
+    box-sizing:border-box;
+    min-width:0;
+    height:auto!important;
+    align-self:stretch;
+}
+@media(max-width:1150px) {
+    body.gr-customer-shell .gr-foto-grid {grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:620px) {
+    body.gr-customer-shell .gr-foto-grid {grid-template-columns:minmax(0,1fr)}
+}
+
+/* Sisakan tepi putih di semua sisi, tanpa memotong gambar ketika kursor diarahkan. */
+body.gr-customer-shell :is(.product-card,.card.product,.gr-detail) .gr-foto {
+    --tinggi:clamp(225px,23vw,365px);
+    width:100%!important;
+    min-width:0!important;
+    max-width:100%!important;
+    height:var(--tinggi)!important;
+    min-height:0!important;
+    max-height:none!important;
+    aspect-ratio:auto!important;
+    flex:none!important;
+    box-sizing:border-box!important;
+    padding:clamp(12px,1.1vw,22px)!important;
+    background:#fff!important;
+    display:flex!important;
+    align-items:center!important;
+    justify-content:center!important;
+    border-radius:12px!important;
+}
+body.gr-customer-shell .gr-foto-grid .product-card .gr-foto {border-radius:0!important}
+body.gr-customer-shell :is(section.card.product,.gr-detail) .gr-foto {
+    --tinggi:clamp(240px,38vw,460px);
+    max-width:760px!important;
+    margin-inline:auto!important;
+}
+body.gr-customer-shell section.card.product .gr-foto {margin-bottom:18px!important}
+body.gr-customer-shell :is(.product-card,.card.product,.gr-detail) .gr-foto > img {
+    width:100%!important;
+    height:100%!important;
+    max-width:100%!important;
+    max-height:100%!important;
+    min-width:0!important;
+    min-height:0!important;
+    object-fit:contain!important;
+    object-position:50% 50%!important;
+    background:#fff!important;
+    border:0!important;
+    border-radius:0!important;
+    margin:0!important;
+    padding:0!important;
+    box-sizing:border-box!important;
+    transform:none!important;
+    scale:1!important;
+    box-shadow:none!important;
+}
+
+/* Khusus foto PS3 700 x 532. Ukuran mask mengikuti gambar, bukan ukuran kartu. */
+body.gr-customer-shell :is(.product-card,.card.product,.gr-detail) .gr-foto > img[src$="/7416c60fe47bb62dee0a9d358e330228.jpg"] {
+    --ps3: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI3MDAiIGhlaWdodD0iNTMyIiB2aWV3Qm94PSIwIDAgNzAwIDUzMiI+CiAgPGRlZnM+CiAgICA8ZmlsdGVyIGlkPSJzb2Z0IiB4PSItMTAlIiB5PSItMTAlIiB3aWR0aD0iMTIwJSIgaGVpZ2h0PSIxMjAlIj4KICAgICAgPGZlR2F1c3NpYW5CbHVyIHN0ZERldmlhdGlvbj0iMS4zIi8+CiAgICA8L2ZpbHRlcj4KICAgIDxyYWRpYWxHcmFkaWVudCBpZD0ic2hhZGUiPgogICAgICA8c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IndoaXRlIi8+CiAgICAgIDxzdG9wIG9mZnNldD0iMC42OCIgc3RvcC1jb2xvcj0id2hpdGUiIHN0b3Atb3BhY2l0eT0iLjciLz4KICAgICAgPHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSJ3aGl0ZSIgc3RvcC1vcGFjaXR5PSIwIi8+CiAgICA8L3JhZGlhbEdyYWRpZW50PgogIDwvZGVmcz4KICA8ZWxsaXBzZSBjeD0iMzQ1IiBjeT0iMzQ1IiByeD0iMzU1IiByeT0iNjUiIGZpbGw9InVybCgjc2hhZGUpIi8+CiAgPGVsbGlwc2UgY3g9IjI4NyIgY3k9IjQyMiIgcng9IjIyMyIgcnk9IjgxIiBmaWxsPSJ1cmwoI3NoYWRlKSIvPgogIDxwYXRoIGZpbGw9IndoaXRlIiBmaWx0ZXI9InVybCgjc29mdCkiIGQ9Ik0yNCAzMDkgUTkyIDEwNCAxNjMgNjAgTDU0NSA2MCBRNjEwIDkyIDY4MSAyNjUgTDY3OCAyOTcgTDY5MSAzMjcgTDY4MyAzNTAgTDQ1NyAzNTEgTDQ3NiA0MjAgUTQ3OSA0NjcgNDM5IDQ2OSBRNDA4IDQ3MCAzNzkgNDIzIEwxOTUgNDI4IFExNjMgNDc2IDEzNiA0NzcgUTkxIDQ3OCA5NiA0MjQgTDEwNCAzNDkgTDM2IDM0OSBaIi8+Cjwvc3ZnPgo=");
+    position:relative;
+    right:2px;
+    -webkit-mask: var(--ps3) center / contain no-repeat;
+    mask: var(--ps3) center / contain no-repeat;
+}

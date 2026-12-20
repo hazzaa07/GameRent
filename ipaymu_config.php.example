@@ -1,0 +1,2 @@
+<?php
+return ['enabled'=>false,'va'=>'','api_key'=>'','base_url'=>'http://localhost/gamerent'];

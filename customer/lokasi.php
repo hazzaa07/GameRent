@@ -1,0 +1,2 @@
+<?php
+require_once __DIR__.'/../auth.php';require_customer();require_once __DIR__.'/modern_layout.php';gr_head('Lokasi Rental');gr_location();?><section class="card" style="margin-top:20px"><h2>Pengambilan barang</h2><p>Pastikan pembayaran telah diverifikasi dan konfirmasi kesiapan barang kepada admin sebelum datang. Siapkan kode penyewaan.</p><a class="btn" href="penyewaan_saya.php">Lihat penyewaan saya</a></section><?php gr_foot();

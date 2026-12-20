@@ -1,0 +1,52 @@
+@import url("gamerent-dark.css?v=5");
+@import url("gaming-esports.css?v=5");
+html{scrollbar-gutter:stable}body.gr-customer-shell{margin:0!important;padding:0!important;display:block!important}#gr-fixed-sidebar{box-sizing:border-box!important;position:fixed!important;inset:0 auto 0 0!important;width:240px!important;height:100dvh!important;overflow-y:auto!important;overflow-x:hidden!important;background:#10251f!important;color:#d4e5dc!important;padding:28px 18px!important;margin:0!important;border:0!important;border-radius:0!important;z-index:1000;font:15px/1.5 system-ui,sans-serif!important;display:block!important}#gr-fixed-sidebar .gr-fixed-brand{font:850 25px/1.5 system-ui,sans-serif!important;color:#70e5a7!important;margin:0 12px 38px!important;padding:0!important;white-space:nowrap}#gr-fixed-sidebar .gr-fixed-brand span{color:white}#gr-fixed-sidebar nav{display:block!important;margin:0!important;padding:0!important}#gr-fixed-sidebar nav a{box-sizing:border-box!important;display:flex!important;align-items:center!important;min-height:48px!important;padding:13px!important;margin:5px 0!important;border:0!important;border-radius:10px!important;font:400 15px/22px system-ui,sans-serif!important;white-space:nowrap!important;color:#d4e5dc!important;text-decoration:none!important;background:transparent!important;transform:none!important;transition:none!important}#gr-fixed-sidebar nav a.active,#gr-fixed-sidebar nav a:hover{background:#23513d!important;color:white!important}body.gr-customer-shell>main,body.gr-customer-shell>.container{box-sizing:border-box!important;margin:0 0 0 240px!important;width:calc(100% - 240px)!important;max-width:none!important;padding:32px!important;min-width:0!important;min-height:100vh!important} @media(max-width:850px){#gr-fixed-sidebar{width:190px!important;padding:18px 10px!important}#gr-fixed-sidebar nav a{font-size:12px!important;padding:10px!important;min-height:42px!important}body.gr-customer-shell>main,body.gr-customer-shell>.container{margin-left:190px!important;width:calc(100% - 190px)!important;padding:18px!important}} @media(max-width:540px){#gr-fixed-sidebar{width:132px!important;padding:12px 6px!important}#gr-fixed-sidebar .gr-fixed-brand{font-size:18px!important;margin:0 4px 22px!important}#gr-fixed-sidebar nav a{white-space:normal!important;font-size:11px!important;padding:8px!important}body.gr-customer-shell>main,body.gr-customer-shell>.container{margin-left:132px!important;width:calc(100% - 132px)!important;padding:10px!important}} @media print{#gr-fixed-sidebar{display:none!important}body.gr-customer-shell>main{margin:0!important;width:100%!important;padding:0!important;min-height:0!important}}@media screen{
+body.gr-customer-shell{--rail:240px;background-color:#090f0e!important;background-image:radial-gradient(ellipse at 90% 0%,#17362a88,transparent 55%),linear-gradient(115deg,#090f0e,#101b17)!important;background-size:cover!important;font:15px/1.65 system-ui,sans-serif!important}
+body.gr-customer-shell #gr-fixed-sidebar{background:#101b18!important;border-right:1px solid #284438!important;padding-top:32px!important}
+body.gr-customer-shell #gr-fixed-sidebar nav a{font-size:13px!important;min-height:46px!important;letter-spacing:.01em}
+body.gr-customer-shell #gr-fixed-sidebar nav a.active{background:#193b2c!important;color:#76ffb6!important;box-shadow:inset 3px 0 #50efa0!important}
+body.gr-customer-shell>.gr-main{margin-left:var(--rail)!important;width:calc(100% - var(--rail))!important;max-width:none!important;padding:32px!important;box-sizing:border-box}
+body.gr-customer-shell :is(.card,.product-card,.gr-card,.stat-card,.rental,.panel,.gr-stats>div){background:linear-gradient(145deg,#172720,#111d19)!important;border:1px solid #294438!important;border-radius:18px!important;box-shadow:0 12px 32px #0003!important}
+body.gr-customer-shell :is(.hero,.gr-banner,.gr-hero,.welcome){background:radial-gradient(ellipse at 80% 50%,#226c48,transparent 55%),linear-gradient(110deg,#10221a,#183e2c)!important;border-radius:24px!important;min-height:150px}
+body.gr-customer-shell .hero{min-height:270px;gap:28px}
+body.gr-customer-shell .hero .gaming-art{width:min(42%,360px);filter:drop-shadow(0 0 24px #50efa055)}
+body.gr-customer-shell :is(main>header,.topbar,.gr-top){padding-bottom:18px;border-bottom:1px solid #294438;margin-bottom:24px}
+body.gr-customer-shell :is(h1,h2,h3,h4){letter-spacing:-.025em;font-weight:750}
+body.gr-customer-shell .stat{padding:24px;min-height:125px;border-top:2px solid #50efa0!important}
+body.gr-customer-shell .stat strong{font-size:36px;font-variant-numeric:tabular-nums}
+body.gr-customer-shell :is(.product-card,.card.product){height:100%;display:flex;flex-direction:column;overflow:hidden}
+body.gr-customer-shell .product-body{display:flex;flex-direction:column;flex:1;padding:20px!important}
+body.gr-customer-shell .product-image,body.gr-customer-shell .card.product>img{aspect-ratio:4/3!important;height:auto!important;max-height:240px!important;background:#fff!important;padding:16px!important;object-fit:contain!important}
+body.gr-customer-shell .product-card .btn-sewa:first-of-type{background:transparent!important;color:#80f4b5!important;border:1px solid #42765a!important;margin-top:auto}
+body.gr-customer-shell .card.product>.btn{margin-top:auto}
+body.gr-customer-shell .product-card .category{align-self:flex-start;text-transform:uppercase;letter-spacing:.08em;font-size:10px}
+body.gr-customer-shell .product-card .price{margin-top:auto}
+body.gr-customer-shell .steps span{flex:1;text-align:center;border:1px solid #345044}
+body.gr-customer-shell .steps .done{border-color:#50efa0!important}
+body.gr-customer-shell .payment-methods span{padding:18px!important;border-radius:14px!important}
+body.gr-customer-shell .payment-methods input:checked+span{box-shadow:0 0 0 2px #50efa0!important}
+body.gr-customer-shell .destination{border-style:dashed!important;padding:24px!important}
+body.gr-customer-shell .gr-filter{padding:18px;border:1px solid #294438;border-radius:14px;background:#111e19}
+body.gr-customer-shell .grid{gap:20px;grid-template-columns:repeat(3,minmax(0,1fr))}
+body.gr-customer-shell .premium-quick{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:0 0 24px}
+body.gr-customer-shell .premium-quick a{display:flex;align-items:center;gap:12px;padding:18px;background:#14251d;border:1px solid #294438;border-radius:14px;color:#eaf5ef;text-decoration:none;font-weight:650}
+body.gr-customer-shell .premium-quick a:hover{border-color:#50efa0}
+body.gr-customer-shell .premium-quick b{color:#50efa0;font-size:22px}
+@media(max-width:1050px){body.gr-customer-shell .grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:850px){body.gr-customer-shell{--rail:190px}body.gr-customer-shell>.gr-main{padding:18px!important}body.gr-customer-shell .premium-quick{grid-template-columns:1fr}}
+@media(max-width:600px){body.gr-customer-shell .grid{grid-template-columns:1fr}body.gr-customer-shell .hero{min-height:0;flex-wrap:wrap}body.gr-customer-shell .hero .gaming-art{width:100%;max-width:220px}}
+@media(max-width:540px){body.gr-customer-shell{--rail:132px}body.gr-customer-shell>.gr-main{padding:10px!important}body.gr-customer-shell #gr-fixed-sidebar nav a{font-size:11px!important}}
+}
+
+/* GameRent photo fix: explicit frame and no inherited height cap */
+body.gr-customer-shell .product-card .product-image,
+body.gr-customer-shell .card.product .gr-explore-photo,
+body.gr-customer-shell .gr-detail .gd-photo {
+ width:100%!important; height:clamp(250px,24vw,340px)!important; min-height:0!important; max-height:none!important; aspect-ratio:auto!important; padding:10px!important; box-sizing:border-box!important; display:flex!important; align-items:center!important; justify-content:center!important; flex:none!important; background:#fff!important; overflow:hidden!important;
+}
+body.gr-customer-shell .product-card .product-image > img,
+body.gr-customer-shell .card.product .gr-explore-photo > img,
+body.gr-customer-shell .gr-detail .gd-photo > img {
+ width:100%!important; height:100%!important; max-width:none!important; max-height:none!important; min-height:0!important; object-fit:contain!important; object-position:center!important; padding:0!important; margin:0!important; box-sizing:border-box!important; transform:none!important;
+}
+@media(max-width:600px){body.gr-customer-shell .product-card .product-image,body.gr-customer-shell .card.product .gr-explore-photo,body.gr-customer-shell .gr-detail .gd-photo{height:240px!important;}}

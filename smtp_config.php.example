@@ -1,0 +1,2 @@
+<?php
+return ['enabled'=>false,'host'=>'smtp.gmail.com','port'=>587,'encryption'=>'tls','username'=>'','password'=>'','from_name'=>'GameRent','base_url'=>'http://localhost/gamerent'];

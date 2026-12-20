@@ -1,0 +1,3 @@
+<?php
+// Salin menjadi database.local.php dan isi sesuai lingkungan Anda.
+return ['host'=>'localhost','username'=>'root','password'=>'','database'=>'gamerent_demo'];

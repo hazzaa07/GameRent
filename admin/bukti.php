@@ -1,0 +1,2 @@
+<?php
+require_once '../payment_common.php';require_admin();$p=payq('SELECT bukti_pembayaran FROM pembayaran WHERE id=?','i',(int)($_GET['id']??0))->get_result()->fetch_assoc();$name=$p['bukti_pembayaran']??'';if(!preg_match('/^[a-f0-9]{48}\.(jpg|png)$/D',$name)||!is_file($path=proofdir().'/'.$name)){http_response_code(404);exit;}header('Content-Type: '.(str_ends_with($name,'.png')?'image/png':'image/jpeg'));header('X-Content-Type-Options: nosniff');header('Cache-Control: no-store');readfile($path);

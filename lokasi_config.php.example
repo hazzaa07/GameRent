@@ -1,0 +1,2 @@
+<?php
+return ['nama'=>'GameRent Demo','alamat'=>'Alamat demo (bukan alamat asli)','jam'=>'09.00–21.00','maps_query'=>'Karawang'];

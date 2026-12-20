@@ -1,0 +1,2 @@
+<?php
+return ['BCA'=>['nomor'=>'','nama'=>''],'BRI'=>['nomor'=>'','nama'=>''],'Mandiri'=>['nomor'=>'','nama'=>''],'BNI'=>['nomor'=>'','nama'=>''],'DANA'=>['nomor'=>'','nama'=>''],'OVO'=>['nomor'=>'','nama'=>''],'GoPay'=>['nomor'=>'','nama'=>''],'QRIS'=>['gambar'=>'','nama'=>'']];
