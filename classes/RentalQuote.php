@@ -1,6 +1,8 @@
 <?php
 require_once __DIR__.'/Database.php';
 
+require_once __DIR__.'/TarifSewa.php';
+
 final class RentalQuote
 {
     private Database $db;
@@ -50,10 +52,11 @@ final class RentalQuote
         if ($remaining < $qty) {
             throw new DomainException("Tersedia $remaining unit untuk jadwal ini. Kurangi jumlah atau ubah jadwal.");
         }
-        $rate = (float)$product['harga_per_'.$unit];
-        $duration = (int)ceil(($end->getTimestamp()-$start->getTimestamp()) / ($unit === 'jam' ? 3600 : 86400));
-        $total = round($qty*$rate*$duration, 2);
-        if ($rate <= 0 || $total > 9999999999.99) throw new DomainException('Total biaya tidak valid. Periksa durasi dan harga.');
+        $tarif = $unit === 'jam' ? new TarifPerJam() : new TarifPerHari();
+        $biaya = $tarif->hitung($product, $qty, $end->getTimestamp() - $start->getTimestamp());
+        $duration = $biaya['duration'];
+        $rate = $biaya['rate'];
+        $total = $biaya['total'];
         return compact('id','qty','unit','from','to','duration','rate','total','remaining') + ['name'=>$product['nama_barang']];
     }
 
