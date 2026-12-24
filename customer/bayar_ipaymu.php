@@ -55,13 +55,7 @@ try {
     $inTx = false;
     $reserved = true;
     $stage = 'permintaan_api';
-    $base = rtrim($c['base_url'], '/');
-    $back = $base.'/customer/pembayaran.php?id='.$id;
-    $d = ipapi('payment', [
-        'product'=>['GameRent '.$r['kode_sewa']], 'qty'=>[1], 'price'=>[$amount],
-        'description'=>['Sewa gaming - simulasi'], 'returnUrl'=>$back, 'cancelUrl'=>$back,
-        'notifyUrl'=>rtrim($c['notify_base_url'] ?? $base, '/').'/ipaymu_callback.php', 'referenceId'=>$ref, 'expired'=>1, 'feeDirection'=>'BUYER'
-    ]);
+    $d = ipapi('payment', gr_ip_body($c, $id, $r['kode_sewa'], $amount, $ref));
     $stage = 'url_kosong';
     $url = $d['Url'] ?? $d['URL'] ?? $d['url'] ?? null;
     if (!is_string($url) || $url === '') throw new RuntimeException();
