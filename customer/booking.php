@@ -213,6 +213,13 @@ if (!$barang) {
 #biaya{font-size:1.2rem;color:#79efb3}
 #ringkasan.invalid #biaya{color:#ffcf8e}
 #pesan-sewa button:disabled{opacity:.6;cursor:wait}
+</style><style>
+body #pesan-sewa .form-group label {color:#e5f7ed!important;font-size:14px!important;font-weight:600}
+body #pesan-sewa .form-group {min-width:0}
+body #pesan-sewa :is(input,select,textarea){color-scheme:dark;max-width:100%;box-sizing:border-box}
+body #pesan-sewa :is(input,select,textarea):focus-visible{outline:2px solid #73e7ab;outline-offset:2px}
+body #pesan-sewa #ringkasan{overflow-wrap:anywhere}
+@media(max-width:640px){body #pesan-sewa :is(input,select,textarea){font-size:16px!important;width:100%}}
 </style></head>
 
 <body class="gr-customer-shell"><?php require __DIR__.'/sidebar.php'; ?>
@@ -343,12 +350,12 @@ if (!$barang) {
             </div>
 
             <div class="form-group full-width">
-                <label for="catatan">Catatan Tambahan</label>
+                <label for="catatan">Catatan tambahan (opsional)</label>
 
                 <textarea
                     id="catatan" name="catatan"
                     rows="3" maxlength="1000"
-                    placeholder="Masukkan catatan jika diperlukan"
+                    placeholder="Contoh: Saya akan mengambil konsol pukul 10.00 WIB"
                 ></textarea>
             </div>
 
