@@ -13,6 +13,7 @@
 # Backup DB asli; hanya SQL demo dalam folder database diizinkan
 *.sql
 !/database/database_demo.sql
+!/database/tambah_denda.sql
 /uploads/*
 !/uploads/.htaccess
 !/uploads/barang/
@@ -39,3 +40,4 @@
 .idea/
 Thumbs.db
 .DS_Store
+

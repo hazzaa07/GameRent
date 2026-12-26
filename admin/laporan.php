@@ -4,7 +4,24 @@ function validdate(string $s): bool {$d=DateTimeImmutable::createFromFormat('!Y-
 $a=$_GET['mulai']??date('Y-m-01');$b=$_GET['akhir']??date('Y-m-d');if(!is_string($a)||!is_string($b)||!validdate($a)||!validdate($b)||$a>$b){http_response_code(400);exit('Rentang tanggal tidak valid.');}
 $end=(new DateTimeImmutable($b))->modify('+1 day')->format('Y-m-d');
 $rows=payq("SELECT p.kode_sewa,u.nama,p.status,p.total_harga,p.total_denda,p.created_at,COALESCE(x.bayar,0) bayar FROM penyewaan p JOIN users u ON u.id=p.user_id LEFT JOIN (SELECT penyewaan_id,SUM(jumlah_bayar) bayar FROM pembayaran WHERE status_pembayaran='berhasil' GROUP BY penyewaan_id) x ON x.penyewaan_id=p.id WHERE p.created_at>=? AND p.created_at<? ORDER BY p.created_at DESC",'ss',$a,$end)->get_result()->fetch_all(MYSQLI_ASSOC);
-$income=payq("SELECT COALESCE(SUM(jumlah_bayar),0) total FROM pembayaran WHERE status_pembayaran='berhasil' AND paid_at>=? AND paid_at<?",'ss',$a,$end)->get_result()->fetch_assoc()['total'];
+require_once __DIR__.'/pendapatan.php';
+[$rev]=grRevenue($a,$end,'%Y-%m-%d');
+$fees=payq("SELECT p.kode_sewa,f.reviewed,f.demo,f.late_fee,f.other_fee,f.method
+ FROM gr_fines f JOIN penyewaan p ON p.id=f.rental_id
+ WHERE f.state='paid' AND f.reviewed>=? AND f.reviewed<? ORDER BY f.reviewed DESC",'ss',$a,$end)->get_result();
+if(($_GET['export']??'')==='denda'){
+ header('Content-Type: text/csv; charset=UTF-8');
+ header('Content-Disposition: attachment; filename="denda-'.$a.'-'.$b.'.csv"');
+ $fp=fopen('php://output','w');
+ fwrite($fp,"\xEF\xBB\xBF");
+ fputcsv($fp,['Kode','Dikonfirmasi WIB','Jenis','Terlambat','Kerusakan atau hilang','Jumlah','Metode'],',','"','');
+ while($f=$fees->fetch_assoc()){
+  $cells=[$f['kode_sewa'],$f['reviewed'],$f['demo']?'Simulasi':'Reguler',$f['late_fee'],$f['other_fee'],$f['late_fee']+$f['other_fee'],$f['method']];
+  foreach($cells as $i=>$c)if(preg_match('/^\s*[=+@-]/u',(string)$c))$cells[$i]="'".$c;
+  fputcsv($fp,$cells,',','"','');
+ }
+ fclose($fp);exit;
+}
 $returns=payq('SELECT COUNT(*) selesai,COALESCE(SUM(total_denda),0) denda FROM pengembalian WHERE tanggal_kembali>=? AND tanggal_kembali<?','ss',$a,$end)->get_result()->fetch_assoc();
 $top=payq("SELECT b.nama_barang,SUM(d.jumlah) jumlah FROM detail_penyewaan d JOIN barang b ON b.id=d.barang_id JOIN penyewaan p ON p.id=d.penyewaan_id WHERE p.created_at>=? AND p.created_at<? AND p.status IN ('diproses','sedang_disewa','selesai') GROUP BY b.id,b.nama_barang ORDER BY jumlah DESC,b.id LIMIT 1",'ss',$a,$end)->get_result()->fetch_assoc();
 function rp(int|float|string $n): string {return 'Rp '.number_format((float)$n,0,',','.');}
@@ -13,7 +30,7 @@ if(($_GET['export']??'')==='xlsx'){
     if(count($rows)>10000){http_response_code(422);exit('Pilih rentang lebih pendek, maksimal 10.000 booking per ekspor Excel.');}
     $data=[['Kode sewa','Customer','Status','Total harga (Rp)','Denda tercatat (Rp)','Bayar berhasil saat ini (Rp)','Tanggal booking']];
     foreach($rows as $r)$data[]=[(string)$r['kode_sewa'],(string)$r['nama'],(string)$r['status'],(float)$r['total_harga'],(float)$r['total_denda'],(float)$r['bayar'],(string)$r['created_at']];
-    $summary=[['Laporan GameRent','Nilai'],['Tanggal mulai',$a],['Tanggal akhir',$b],['Penerimaan pembayaran berhasil (Rp)',(float)$income],['Pengembalian selesai',(int)$returns['selesai']],['Denda tercatat (Rp)',(float)$returns['denda']],['Barang terlaris',$top['nama_barang']??'—'],['Catatan','Penerimaan menurut tanggal bayar. Riwayat booking menurut tanggal booking. Denda belum tentu dibayar.']];
+    $summary=[['Laporan GameRent','Nilai'],['Tanggal mulai',$a],['Tanggal akhir',$b],['Sewa (Rp)',$rev['sewa']],['Keterlambatan (Rp)',$rev['telat']],['Kerusakan atau hilang (Rp)',$rev['lain']],['Total penerimaan (Rp)',$rev['total']],['Denda simulasi di luar total (Rp)',$rev['sim']],['Pengembalian selesai',(int)$returns['selesai']],['Denda tercatat (Rp)',(float)$returns['denda']],['Barang terlaris',$top['nama_barang']??'—'],['Catatan','Sewa menurut tanggal bayar, denda lunas menurut tanggal konfirmasi. Riwayat booking menurut tanggal booking. Denda belum tentu dibayar.']];
     $xlsx=ReportWorkbook::build($summary,$data);
     header('Content-Type: application/vnd.openxmlformats-officedocument.spreadsheetml.sheet');
     header('Content-Disposition: attachment; filename="gamerent-'.$a.'-'.$b.'.xlsx"');
@@ -72,6 +89,12 @@ gr_admin_head('Laporan Transaksi',true);
 }
 </style>
 <section><form method="get"><label>Tanggal mulai<input type="date" name="mulai" value="<?=pe($a)?>" required></label><label>Tanggal akhir<input type="date" name="akhir" value="<?=pe($b)?>" required></label><button>Tampilkan Laporan</button></form></section>
-<div class="metrics"><section>Pembayaran berhasil<h2><?=rp($income)?></h2><small>Berdasarkan tanggal bayar; bukan laba bersih.</small></section><section>Pengembalian selesai<h2><?=(int)$returns['selesai']?></h2></section><section>Denda tercatat<h2><?=rp($returns['denda'])?></h2><small>Belum tentu dibayar.</small></section><section>Barang terlaris<h2><?=pe($top['nama_barang']??'—')?></h2><small>Berdasarkan jumlah unit booking aktif/selesai.</small></section></div>
+<?php grCards($rev); ?><div class="metrics"><section>Pengembalian selesai<h2><?=(int)$returns['selesai']?></h2></section><section>Denda tercatat<h2><?=rp($returns['denda'])?></h2><small>Belum tentu dibayar.</small></section><section>Barang terlaris<h2><?=pe($top['nama_barang']??'—')?></h2><small>Berdasarkan jumlah unit booking aktif/selesai.</small></section></div>
+<section class="gr-report"><h2>Denda yang disetujui (<?=$fees->num_rows?>)</h2>
+<div class="actions"><a class="btn" href="?<?=pe(http_build_query(['mulai'=>$a,'akhir'=>$b,'export'=>'denda']))?>">Unduh CSV denda</a></div>
+<?php if(!$fees->num_rows):?><p>Belum ada pelunasan denda dalam rentang ini.</p><?php else:?>
+<div class="gr-laporan-scroll"><table><thead><tr><th>Kode sewa</th><th>Konfirmasi WIB</th><th>Jenis</th><th>Terlambat</th><th>Rusak / hilang</th><th>Jumlah</th></tr></thead><tbody>
+<?php while($f=$fees->fetch_assoc()):?><tr><td><?=pe($f['kode_sewa'])?></td><td><?=pe($f['reviewed'])?></td><td><?=$f['demo']?'Simulasi':'Reguler'?></td><td><?=rp($f['late_fee'])?></td><td><?=rp($f['other_fee'])?></td><td><?=rp($f['late_fee']+$f['other_fee'])?></td></tr><?php endwhile;?>
+</tbody></table></div><?php endif;?></section>
 <section class="gr-report"><h2>Riwayat booking (<?=count($rows)?>)</h2><p>Filter berdasarkan tanggal booking. Nominal bayar dan status menunjukkan keadaan saat ini.</p><div class="actions"><a class="btn" href="?<?=pe(http_build_query(['mulai'=>$a,'akhir'=>$b,'export'=>'csv']))?>">Export CSV</a> <a class="btn" href="?<?=pe(http_build_query(['mulai'=>$a,'akhir'=>$b,'export'=>'xlsx']))?>">Unduh Excel (.xlsx)</a> <button type="button" onclick="window.print()">Cetak Laporan</button></div><div class="gr-laporan-scroll" tabindex="0" role="region" aria-label="Riwayat booking, geser untuk melihat semua kolom"><table><thead><tr><th>Kode</th><th>Customer</th><th>Status</th><th>Harga</th><th>Denda</th><th>Bayar berhasil</th><th>Booking</th></tr></thead><tbody><?php foreach($rows as $r):?><tr><td><?=pe($r['kode_sewa'])?></td><td><?=pe($r['nama'])?></td><td><?=pe($r['status'])?></td><td><?=rp($r['total_harga'])?></td><td><?=rp($r['total_denda'])?></td><td><?=rp($r['bayar'])?></td><td><?=pe($r['created_at'])?></td></tr><?php endforeach;?></tbody></table></div></section>
 <?php gr_admin_foot(); ?>

@@ -46,8 +46,18 @@ if($post){
    $data=json_decode($check['snapshot']??'',true);
    if(!$check||empty($data['items'])||($data['kode_sewa']??null)!==$check['kode_sewa']||($data['total_harga']??null)!==$check['total_harga'])simStop('Detail struk berbeda dari pesanan. Periksa ulang.');
   }
+  if($step===1){
+   require_once __DIR__.'/../denda_common.php';
+   $conn->begin_transaction();$tx=true;
+   $returnRow=payq('SELECT * FROM penyewaan WHERE id=? FOR UPDATE','i',$id)->get_result()->fetch_assoc();
+   if(!$returnRow)throw new DomainException();
+  }
   $change=payq("UPDATE gr_sim_receipts s JOIN penyewaan r ON r.id=s.rental_id AND r.user_id=s.owner_id SET s.state=? WHERE s.rental_id=? AND s.state=? AND r.status IN ('menunggu_pembayaran','expired')",'iii',GR_NEXT[$step],$id,$step);
   if($change->affected_rows!==1)simStop('Status telah berubah. Buka kembali riwayat simulasi.');
+  if($step===1){
+   fineCreate($returnRow,time(),0,true);
+   $conn->commit();$tx=false;
+  }
   $_SESSION['qr_mail_admin']=['id'=>$id,'status'=>grQrNotify($id,GR_NEXT[$step])];
   header('Location: ../admin/penyewaan.php#demo-'.$id,true,303);exit;
  }else{

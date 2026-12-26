@@ -8,7 +8,7 @@ Aplikasi penyewaan perangkat gaming berbasis PHP dan MariaDB. Paket demonstrasi 
 2. Gunakan direktori baru bernama `gamerent` di dalam `htdocs`. Jangan menimpa instalasi aktif. Jika nama folder berbeda, sesuaikan kedua jalur ErrorDocument di `.htaccess`.
 3. Di phpMyAdmin, buat database kosong `gamerent_demo` dengan kolasi utf8mb4_unicode_ci. Jika sudah ada, gunakan nama baru dan sesuaikan konfigurasi.
 4. Klik dua kali `database/BUAT_AKUN.cmd` atau jalankan `php database/siapkan.php` di terminal dari folder proyek. Simpan dua password acak dari terminal secara privat. Skrip tidak mengakses jaringan dan tidak menimpa file yang sudah ada.
-5. Pilih database baru di phpMyAdmin dan impor **hanya** `database/instalasi_privat.sql`. File ini sudah memuat seluruh skema V10, katalog dan dua akun. Hapus SQL privat dari direktori web setelah impor. File sumber `database_demo.sql` hanya berisi skema dan katalog.
+5. Pilih database baru di phpMyAdmin dan impor **hanya** `database/instalasi_privat.sql`. File ini sudah memuat seluruh skema 16 tabel, katalog dan dua akun. Hapus SQL privat dari direktori web setelah impor. File sumber `database_demo.sql` hanya berisi skema dan katalog.
 6. Pada folder utama, buat lima salinan konfigurasi dengan perintah CMD berikut. Jalankan hanya di salinan baru. Isi konfigurasi database sesuai akun lokal.
 
 ```bat
@@ -40,7 +40,14 @@ Gunakan database `gamerent_demo` atau nama hosting dengan awalan `if0_angka_` di
 3. Di **Data Penyewaan**, admin memilih **Serahkan barang (demo)** saat penyerahan. Status kemudian menjadi **Sedang disewa**. Catat pengembalian untuk menyelesaikan simulasi.
 4. Customer dapat membuka riwayat struk dan mencetaknya sebagai PDF. Notifikasi ditujukan ke email customer jika SMTP dikonfigurasi dan alamat penerima aktif.
 
-Untuk instalasi yang sudah berjalan, cukup tambahkan tabel `gr_sim_receipts` dari bagian terakhir berkas SQL jika belum ada. Jangan impor ulang seluruh database. Tabel ini terpisah dari pembayaran asli. Simulasi lokal tidak membuktikan keberhasilan transaksi iPaymu maupun callback.
+Untuk instalasi lama, pastikan tabel `gr_sim_receipts` sudah ada. Jika belum, jalankan blok CREATE TABLE untuk tabel tersebut dari `database/database_demo.sql`. Impor `database/tambah_denda.sql` untuk menambahkan `gr_fines` tanpa menimpa data lama. Lewati impor jika tabel sudah tersedia. Jangan impor ulang seluruh database. Tabel ini terpisah dari pembayaran asli. Simulasi lokal tidak membuktikan keberhasilan transaksi iPaymu maupun callback.
+
+## Pembayaran denda dan laporan
+
+1. Saat admin menerima pengembalian, setiap jam keterlambatan yang sudah dimulai dikenai Rp10.000. Untuk sewa reguler, admin dapat mencatat biaya kerusakan atau kehilangan. Riwayat lama tidak ditagih ulang.
+2. Customer membuka **Penyewaan Saya → Selesai → Bayar denda**. Pada transaksi simulasi, QR memuat ringkasan tanpa transfer. Untuk transaksi reguler, tersedia tunai dan transfer jika tujuan sudah dikonfigurasi.
+3. Di **Data Penyewaan → Verifikasi denda**, admin memeriksa bukti. Jika ditolak, penyewa dapat membaca alasan dan mengajukan ulang. Setelah disetujui, penyewa bisa mencetak struk. SMTP melewati alamat contoh di example.com.
+4. **Laporan Transaksi** dan **Analitik Pendapatan** mencatat denda lunas menurut waktu persetujuan admin (WIB). Denda simulasi ditampilkan terpisah. Gunakan CSV denda untuk melihat rincian atau Excel untuk ringkasan.
 
 ## Batas penggunaan
 
@@ -49,3 +56,4 @@ Untuk instalasi yang sudah berjalan, cukup tambahkan tabel `gr_sim_receipts` dar
 - Simpan rahasia hanya pada konfigurasi lokal yang diabaikan Git. Jangan tambahkan ekspor database, file bukti, log, password atau tangkapan layar kredensial.
 - Gunakan paket hosting terpisah untuk demo di domain. Jangan menaruh direktori Git, SQL, atau skrip pembuat akun di folder publik server. Pastikan HTTPS aktif.
 - PHPMailer disertakan bersama lisensinya di `PHPMailer/LICENSE`.
+

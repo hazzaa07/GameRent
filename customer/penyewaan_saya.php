@@ -5,7 +5,7 @@ require_customer();
 rental_expire();
 require_once __DIR__ . "/../payment_common.php";
 $nama_customer = current_user_name();
-$user_id = current_user_id();
+$user_id = current_user_id();require_once __DIR__.'/../denda_common.php';$fines=fineList($user_id);
 $stmt = $conn->prepare("SELECT id, kode_sewa, mulai_sewa, selesai_sewa, jenis_durasi, total_harga, total_denda, status, batas_pembayaran FROM penyewaan WHERE user_id = ? AND (status <> 'expired' OR disembunyikan_customer = 0) ORDER BY id DESC");
 $stmt->bind_param('i', $user_id);
 $stmt->execute();
@@ -440,7 +440,7 @@ foreach ($rows as $r) { if (in_array($r['status'], ['diproses','sedang_disewa'],
 <input type="hidden" name="csrf" value="<?= esc(csrf()) ?>">
 <input type="hidden" name="id" value="<?= (int)$r['id'] ?>">
 <button type="submit" class="btn btn-danger">Hapus Pesanan</button>
-</form><?php endif; ?><?php if($status==='selesai'): ?><div class="gr-fine"><span>Total denda</span><strong><?= uang($r['total_denda']) ?></strong></div><?php endif; ?><?php endif;?></article>
+</form><?php endif; ?><?php endif;?><?php if(isset($fines[$r['id']])): fineBadge($fines[$r['id']]); elseif($demo===null && $status==='selesai'): ?><div class="gr-fine"><span>Total denda</span><strong><?= uang($r['total_denda']) ?></strong></div><?php endif; ?></article>
 <?php endforeach; ?></main>
 <script>
 function konfirmasiHapus(form) {
