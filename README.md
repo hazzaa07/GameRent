@@ -1,6 +1,6 @@
 # GameRent
 
-Aplikasi penyewaan perangkat gaming berbasis PHP dan MariaDB. Paket demonstrasi V10 ini menyediakan katalog delapan perangkat, pemesanan, riwayat penyewaan serta panel pengelolaan untuk admin.
+Aplikasi penyewaan perangkat gaming berbasis PHP dan MariaDB. Paket demonstrasi ini menyediakan katalog delapan perangkat, pemesanan, riwayat penyewaan serta panel pengelolaan untuk admin.
 
 ## Menjalankan demo di Windows
 
@@ -30,6 +30,17 @@ copy /-Y payment_destinations.php.example payment_destinations.php
 | Akses lintas peran | Pengguna kembali ke dashboard sesuai perannya. |
 | Penyewaan | Pilih waktu yang tersedia. Periksa jumlah dan total sebelum menyimpan. |
 | Sesi | Setelah 30 menit tanpa aktivitas, permintaan halaman terproteksi meminta login lagi. |
+
+## Simulasi QR dan verifikasi admin
+
+Gunakan database `gamerent_demo` atau nama hosting dengan awalan `if0_angka_` diikuti `gamerent_demo`. Di XAMPP utama, simulasi tersedia juga melalui localhost dengan database `gamerent_db` atau `gamerent`. Gunakan data uji.
+
+1. Customer membuat pesanan dan memilih simulasi QR di halaman pembayaran. QR berisi ringkasan pesanan untuk latihan. Tidak ada transfer uang.
+2. Setelah bukti dikirim, status simulasi menunggu verifikasi. Buka **Data Pembayaran** sebagai admin dan periksa struk sebelum menyetujui.
+3. Di **Data Penyewaan**, admin memilih **Serahkan barang (demo)** saat penyerahan. Status kemudian menjadi **Sedang disewa**. Catat pengembalian untuk menyelesaikan simulasi.
+4. Customer dapat membuka riwayat struk dan mencetaknya sebagai PDF. Notifikasi ditujukan ke email customer jika SMTP dikonfigurasi dan alamat penerima aktif.
+
+Untuk instalasi yang sudah berjalan, cukup tambahkan tabel `gr_sim_receipts` dari bagian terakhir berkas SQL jika belum ada. Jangan impor ulang seluruh database. Tabel ini terpisah dari pembayaran asli. Simulasi lokal tidak membuktikan keberhasilan transaksi iPaymu maupun callback.
 
 ## Batas penggunaan
 

@@ -285,3 +285,9 @@ CREATE TABLE IF NOT EXISTS gr_admin_activity (
     created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
     KEY gr_activity_time (created_at)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+-- Struk simulasi tanpa data pengguna
+CREATE TABLE IF NOT EXISTS gr_sim_receipts (
+ rental_id BIGINT PRIMARY KEY, owner_id BIGINT NOT NULL, ref VARCHAR(32) UNIQUE NOT NULL,
+ snapshot LONGTEXT NOT NULL, state TINYINT NOT NULL DEFAULT 0, created_at DATETIME NOT NULL,
+ INDEX(owner_id,created_at)) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
