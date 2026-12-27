@@ -24,3 +24,11 @@
  .sum { font-size:11pt; border-top:1pt solid #177552; margin-top:4mm; padding-top:3mm; }
  .stamp { border:1pt solid currentColor; padding:3mm; margin:4mm 0; font-weight:bold; text-align:center; }
 }
+
+.choices{border:0;margin:16px 0;padding:0;display:flex;flex-wrap:wrap;gap:9px}
+.choices legend{padding:0 0 10px;font-weight:bold}
+.choices label{display:flex;flex:1 0 124px;align-items:center;justify-content:center;gap:7px;padding:14px 5px;border:1px solid #537567;border-radius:13px;cursor:pointer;font-weight:600;font-size:14px}
+.choices input{width:16px;height:16px;margin:0;accent-color:#59efaa}
+.choices label:has(:checked){background:#154332;border-color:#65efae;color:#88ffbd}
+#qrPanel{text-align:center}#qrPanel[hidden],#cash[hidden]{display:none}
+#scan canvas{width:min(100%,232px);height:auto;image-rendering:pixelated}

@@ -11,7 +11,7 @@ function fineCreate(array $r,int $now,int $other,bool $demo):void {
 function fineRp($n){return 'Rp '.number_format($n,0,',','.');}
 function fineLabel($s){return ['open'=>'Belum dibayar','review'=>'Menunggu verifikasi','rejected'=>'Perlu diperbaiki','paid'=>'Lunas'][$s];}
 function fineList($owner=null){
-    $q='SELECT rental_id,state,late_fee+other_fee AS total,demo FROM gr_fines';
+    $q='SELECT rental_id,state,late_fee+other_fee AS total,IF(demo=1 OR method=\'QR\',1,0) AS demo FROM gr_fines';
     $res=($owner===null?payq($q):payq($q.' WHERE owner_id=?','i',$owner))->get_result();
     $list=[];
     while($f=$res->fetch_assoc())$list[$f['rental_id']]=$f;

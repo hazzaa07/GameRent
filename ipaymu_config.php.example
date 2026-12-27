@@ -1,2 +1,9 @@
 <?php
-return ['enabled'=>false,'va'=>'','api_key'=>'','base_url'=>'http://localhost/gamerent'];
+return [
+ 'enabled'=>false,
+ 'va'=>'',
+ 'api_key'=>'',
+ 'base_url'=>(require __DIR__.'/app_config.php')['base_url'],
+ 'notify_base_url'=>(require __DIR__.'/app_config.php')['base_url'],
+ 'relay_secret'=>''
+];

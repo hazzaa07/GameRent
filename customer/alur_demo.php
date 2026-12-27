@@ -6,12 +6,14 @@ const GR_ACTION=[0=>'Terima pembayaran simulasi',3=>'Serahkan barang (demo)',1=>
 function grModeDemo():bool{
     static $active;
     if(isset($active))return $active;
-    $db=payq('SELECT DATABASE() AS db')->get_result()->fetch_assoc()['db'];
-    // Also allow the local XAMPP project. Never rely on the Host header alone.
-    $local=in_array($_SERVER['REMOTE_ADDR']??'', ['127.0.0.1','::1','::ffff:127.0.0.1'],true)
-        && preg_match('~^(?:localhost|127[.]0[.]0[.]1|\[::1\])(?::[0-9]{1,5})?$~iD',$_SERVER['HTTP_HOST']??'')
-        && in_array(strtolower($db),['gamerent','gamerent_db'],true);
-    return $active=$local || (bool)preg_match('/^(?:if0_[0-9]+_)?gamerent_demo$/iD',$db);
+    $site=require __DIR__.'/../app_config.php';
+    $host=strtolower(preg_replace('/:[0-9]{1,5}$/D','',$_SERVER['HTTP_HOST']??''));
+    $expected=strtolower((string)parse_url($site['base_url'],PHP_URL_HOST));
+    if(empty($site['demo_mode']) || $expected==='' || $host!==$expected)return $active=false;
+    $file=__DIR__.'/../ipaymu_config.php';
+    if(!is_file($file))return $active=false;
+    $gateway=require $file;
+    return $active=is_array($gateway) && ($gateway['enabled']??null)===false;
 }
 function grDemoRows($owner=null){
     try{

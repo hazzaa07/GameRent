@@ -8,8 +8,8 @@ function grRevenue(string $from,string $until,string $format):array {
         AND COALESCE(metode_pembayaran,'') NOT LIKE '%Sandbox%'
         AND paid_at>=? AND paid_at<?
         UNION ALL
-        SELECT reviewed,0,IF(demo=0,late_fee,0),IF(demo=0,other_fee,0),
-               IF(demo=1,late_fee+other_fee,0)
+        SELECT reviewed,0,IF(demo=0 AND COALESCE(method,'')<>'QR',late_fee,0),IF(demo=0 AND COALESCE(method,'')<>'QR',other_fee,0),
+               IF(demo=1 OR method='QR',late_fee+other_fee,0)
         FROM gr_fines WHERE state='paid' AND reviewed>=? AND reviewed<?
     ) q GROUP BY periode ORDER BY periode";
     $result=payq($sql,'sssss',$format,$from,$until,$from,$until)->get_result();

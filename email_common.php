@@ -22,7 +22,7 @@ function gr_mail_send($email, $name, $subject, $message, array $details = [], $p
         $e = static function($v) { return htmlspecialchars((string)$v, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8'); };
         $rows = ''; $plain = '';
         foreach ($details as $k => $v) { $rows .= '<tr><td style="padding:10px;color:#b6cfc1">'.$e($k).'</td><td style="padding:10px;color:#fff">'.$e($v).'</td></tr>'; $plain .= "$k: $v\n"; }
-        $url = rtrim($cfg['base_url'],'/').$path;
+        $url = (require __DIR__.'/app_config.php')['base_url'].'/'.ltrim($path,'/');
         $m->isHTML(true); $m->Subject = $subject.' | GameRent';
         $m->Body = '<div style="background:#0c1813;padding:24px;font-family:Arial,sans-serif;color:#fff"><div style="max-width:600px;margin:auto;background:#152d23;border-radius:14px;padding:24px"><h1 style="color:#79e6ab">GameRent.</h1><small>LEVEL UP YOUR GAMING EXPERIENCE</small><h2>'.$e($subject).'</h2><p>Halo, '.$e($name).'!</p><p>'.$e($message).'</p><table style="width:100%;background:#0c1813;border-radius:8px">'.$rows.'</table><p style="margin:28px 0"><a style="background:#22c55e;color:#081b10;padding:12px 20px;border-radius:8px;text-decoration:none" href="'.$e($url).'">Buka GameRent</a></p><p style="color:#b6cfc1">Ready to play? Game on!</p><small>Email otomatis GameRent.</small></div></div>';
         $m->AltBody = "Halo, $name!\n$subject\n$message\n$plain\n$url";

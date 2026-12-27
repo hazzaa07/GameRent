@@ -6,7 +6,7 @@ $end=(new DateTimeImmutable($b))->modify('+1 day')->format('Y-m-d');
 $rows=payq("SELECT p.kode_sewa,u.nama,p.status,p.total_harga,p.total_denda,p.created_at,COALESCE(x.bayar,0) bayar FROM penyewaan p JOIN users u ON u.id=p.user_id LEFT JOIN (SELECT penyewaan_id,SUM(jumlah_bayar) bayar FROM pembayaran WHERE status_pembayaran='berhasil' GROUP BY penyewaan_id) x ON x.penyewaan_id=p.id WHERE p.created_at>=? AND p.created_at<? ORDER BY p.created_at DESC",'ss',$a,$end)->get_result()->fetch_all(MYSQLI_ASSOC);
 require_once __DIR__.'/pendapatan.php';
 [$rev]=grRevenue($a,$end,'%Y-%m-%d');
-$fees=payq("SELECT p.kode_sewa,f.reviewed,f.demo,f.late_fee,f.other_fee,f.method
+$fees=payq("SELECT p.kode_sewa,f.reviewed,IF(f.demo=1 OR f.method='QR',1,0) AS demo,f.late_fee,f.other_fee,f.method
  FROM gr_fines f JOIN penyewaan p ON p.id=f.rental_id
  WHERE f.state='paid' AND f.reviewed>=? AND f.reviewed<? ORDER BY f.reviewed DESC",'ss',$a,$end)->get_result();
 if(($_GET['export']??'')==='denda'){

@@ -4,7 +4,7 @@ Options -Indexes
     RewriteEngine On
     RewriteRule "(^|/)(\.git|database)(/|$)" - [F,L,NC]
 </IfModule>
-<FilesMatch "(?i)^(?:\.env(?:\..*)?|\.git.*|koneksi\.php|buat_admin\.php|get_oauth_token\.php|database\.local\.php(?:\.example)?|smtp_config\.php(?:\.example)?|ipaymu_config\.php(?:\.example)?|payment_destinations\.php(?:\.example)?|lokasi_config\.php(?:\.example)?|.*\.(?:sql|zip|bak|log|example))$">
+<FilesMatch "(?i)^(?:\.env(?:\..*)?|\.git.*|app_config\.php|koneksi\.php|buat_admin\.php|get_oauth_token\.php|database\.local\.php(?:\.example)?|smtp_config\.php(?:\.example)?|ipaymu_config\.php(?:\.example)?|payment_destinations\.php(?:\.example)?|lokasi_config\.php(?:\.example)?|.*\.(?:sql|zip|bak|log|example))$">
     Require all denied
 </FilesMatch>
 

@@ -29,6 +29,7 @@
 
 /gamerent_private/
 /gamerent_private_proofs/
+/gamerent_demo_private_proofs/
 *.bundle
 *.pem
 *.key

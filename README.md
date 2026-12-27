@@ -33,7 +33,7 @@ copy /-Y payment_destinations.php.example payment_destinations.php
 
 ## Simulasi QR dan verifikasi admin
 
-Gunakan database `gamerent_demo` atau nama hosting dengan awalan `if0_angka_` diikuti `gamerent_demo`. Di XAMPP utama, simulasi tersedia juga melalui localhost dengan database `gamerent_db` atau `gamerent`. Gunakan data uji.
+Mode demo tersedia di [GameRent](https://gamerent.diansrirahayu.my.id/) dan XAMPP lokal. Salin `ipaymu_config.php.example` menjadi `ipaymu_config.php` dan biarkan `enabled` bernilai `false`. Simulasi memerlukan `demo_mode` aktif dan nama host yang cocok dengan `app_config.php`. Gunakan data uji.
 
 1. Customer membuat pesanan dan memilih simulasi QR di halaman pembayaran. QR berisi ringkasan pesanan untuk latihan. Tidak ada transfer uang.
 2. Setelah bukti dikirim, status simulasi menunggu verifikasi. Buka **Data Pembayaran** sebagai admin dan periksa struk sebelum menyetujui.
@@ -45,9 +45,9 @@ Untuk instalasi lama, pastikan tabel `gr_sim_receipts` sudah ada. Jika belum, ja
 ## Pembayaran denda dan laporan
 
 1. Saat admin menerima pengembalian, setiap jam keterlambatan yang sudah dimulai dikenai Rp10.000. Untuk sewa reguler, admin dapat mencatat biaya kerusakan atau kehilangan. Riwayat lama tidak ditagih ulang.
-2. Customer membuka **Penyewaan Saya → Selesai → Bayar denda**. Pada transaksi simulasi, QR memuat ringkasan tanpa transfer. Untuk transaksi reguler, tersedia tunai dan transfer jika tujuan sudah dikonfigurasi.
+2. Customer membuka **Penyewaan Saya → Selesai → Bayar denda**. Di situs demo, pilih **Tunai** atau **QR Simulasi**. QR memuat kode sewa dan nominal tanpa transfer dana. Tekan tombol pengajuan untuk mengirim bukti ke admin.
 3. Di **Data Penyewaan → Verifikasi denda**, admin memeriksa bukti. Jika ditolak, penyewa dapat membaca alasan dan mengajukan ulang. Setelah disetujui, penyewa bisa mencetak struk. SMTP melewati alamat contoh di example.com.
-4. **Laporan Transaksi** dan **Analitik Pendapatan** mencatat denda lunas menurut waktu persetujuan admin (WIB). Denda simulasi ditampilkan terpisah. Gunakan CSV denda untuk melihat rincian atau Excel untuk ringkasan.
+4. **Laporan Transaksi** dan **Analitik Pendapatan** mencatat denda lunas menurut waktu persetujuan admin (WIB). Denda simulasi ditampilkan terpisah. Gunakan CSV denda untuk melihat rincian atau Excel untuk ringkasan. Denda QR dan denda dari sewa simulasi tidak masuk total penerimaan reguler.
 
 ## Batas penggunaan
 
@@ -57,3 +57,8 @@ Untuk instalasi lama, pastikan tabel `gr_sim_receipts` sudah ada. Jika belum, ja
 - Gunakan paket hosting terpisah untuk demo di domain. Jangan menaruh direktori Git, SQL, atau skrip pembuat akun di folder publik server. Pastikan HTTPS aktif.
 - PHPMailer disertakan bersama lisensinya di `PHPMailer/LICENSE`.
 
+## Konfigurasi situs demo
+
+- Untuk XAMPP, gunakan folder langsung di bawah `htdocs`. Tautan email mengikuti nama folder lokal.
+- Untuk hosting di root domain, gunakan `app_config.php` dan ubah kedua jalur ErrorDocument di `.htaccess` menjadi `/halaman_error.php?kode=403` dan `/halaman_error.php?kode=404`. Simpan konfigurasi server secara privat.
+- Periksa `proof_dir` sebelum memperbarui instalasi lama. Gunakan nama direktori bukti yang sudah ada di luar folder publik agar bukti lama tetap terbaca.
